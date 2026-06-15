@@ -1,0 +1,60 @@
+{
+	"swagger": "2.0",
+	"info": {
+		"version": "1.0.0",
+		"title": "Python Flask App",
+		"description": "Basic API for Python Flask App",
+		"license": {
+			"name": "Copyright 2014-2022 IBM",
+			"url": "https://github.com/IBM/python-flask-app/blob/master/LICENSE"
+		}
+	},
+	"basePath": "/",
+	"schemes": [
+		"http"
+	],
+	"consumes": [
+		"application/json"
+	],
+	"paths": {
+		"/health": {
+			"get": {
+				"summary": "Get Application Health",
+				"produces": [
+					"application/json"
+				],
+				"responses": {
+					"200": {
+						"description": "OK"
+					}
+				}
+			}
+		},
+		"/swagger/api-docs": {
+			"get": {
+				"summary": "standard Swagger UI to exercise all the endpoints",
+				"produces": [
+					"text/html"
+				],
+				"responses": {
+					"200": {
+						"description": "OK"
+					}
+				}
+			}
+		},
+		"/": {
+			"get": {
+				"summary": "Home page",
+				"produces": [
+					"text/html"
+				],
+				"responses": {
+					"200": {
+						"description": "OK"
+					}
+				}
+			}
+		}
+	}
+}

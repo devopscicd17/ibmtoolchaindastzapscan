@@ -1,0 +1,22 @@
+{{ if .Values.ingress.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ .Chart.Name }}
+spec:
+  rules:
+  - host: {{ .Chart.Name }}-{{ .Release.Namespace }}.{{ .Values.ingress.host }}
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: {{  .Chart.Name }}
+            port:
+              number: {{ .Values.service.servicePort }}
+  tls:
+  - hosts:
+    - {{ .Chart.Name }}-{{ .Release.Namespace }}.{{ .Values.ingress.host }}
+    secretName: {{ .Values.ingress.secret }}
+{{ end }}

@@ -1,0 +1,28 @@
+default_stages: [commit]
+repos:
+- repo: https://github.com/ibm/detect-secrets
+  rev: 0.13.1+ibm.62.dss
+  hooks:
+    - id: detect-secrets # pragma: whitelist secret
+      args: [--baseline, .secrets.baseline, --use-all-plugins]
+      additional_dependencies:
+        - "boxsdk<4"
+- repo: https://github.com/pre-commit/pre-commit-hooks
+  rev: v4.1.0
+  hooks:
+    - id: check-yaml
+      exclude: "chart/"
+      args:
+        - --multi
+    - id: end-of-file-fixer
+    - id: trailing-whitespace
+- repo: https://github.com/alessandrojcm/commitlint-pre-commit-hook
+  rev: v9.0.0
+  hooks:
+    - id: commitlint
+      stages: [commit-msg]
+      additional_dependencies: ['@commitlint/config-angular']
+- repo: https://github.com/syntaqx/git-hooks
+  rev: v0.0.17
+  hooks:
+  - id: shellcheck

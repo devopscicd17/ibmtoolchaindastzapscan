@@ -1,0 +1,18 @@
+[[source]]
+name = "pypi"
+url = "https://pypi.org/simple"
+verify_ssl = true
+
+[dev-packages]
+livereload = "*"
+
+[packages]
+gunicorn = ">=22.0.0"
+ibmcloudenv = "*"
+flask = ">=3.1.2"
+prometheus_client = "*"
+flasgger = "*"
+tornado = ">=6.5.2"
+livereload = ">=2.7.1"
+Jinja2 = ">=3.1.6"
+werkzeug = ">=3.1.4"
